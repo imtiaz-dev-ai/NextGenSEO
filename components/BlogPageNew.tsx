@@ -72,10 +72,60 @@ export const defaultPosts = [
   },
 ];
 
+const setBlogSeoMeta = (post: any) => {
+  const normalizedTitle = String(post?.title || '')
+    .replace(/\s*\|\s*NextGen SEO(?: Agency)?(?: Blog)?\s*$/i, '')
+    .trim();
+  const title = `${normalizedTitle || 'NextGen SEO Blog'} | NextGen SEO Blog`;
+  const description = post.metaDescription || post.excerpt || post.description || 'SEO insights and expert strategies from NextGen SEO.';
+  const slug = getPostSlug(post);
+  const canonical = `https://www.nextgenseo.pro/blog/${slug}`;
+  const image = post.image || 'https://www.nextgenseo.pro/pics/logo.png';
+
+  const upsertMeta = (selector: string, attributes: Record<string, string>) => {
+    let element = document.head.querySelector(selector) as HTMLMetaElement | null;
+    if (!element) {
+      element = document.createElement('meta');
+      Object.entries(attributes).forEach(([key, value]) => {
+        if (key === 'name' || key === 'property') element?.setAttribute(key, value);
+      });
+      document.head.appendChild(element);
+    }
+    Object.entries(attributes).forEach(([key, value]) => {
+      if (key !== 'name' && key !== 'property') element?.setAttribute(key, value);
+    });
+    return element;
+  };
+
+  const ensureLink = (selector: string, rel: string, href: string) => {
+    let link = document.head.querySelector(selector) as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', rel);
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', href);
+    return link;
+  };
+
+  document.title = title;
+
+  upsertMeta('meta[name="description"]', { name: 'description', content: description });
+  upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
+  upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description });
+  upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'article' });
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonical });
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: image });
+  upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
+  upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: description });
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
+  ensureLink('link[rel="canonical"]', 'canonical', canonical);
+};
+
 // ─── Single Blog Post Page ───────────────────────────────────────────────────
 const BlogPostPage = ({ post, onBack }: { post: any; onBack: () => void }) => {
   React.useEffect(() => {
-    document.title = `${post.title} | NextGen SEO Blog`;
+    setBlogSeoMeta(post);
   }, [post]);
 
   return (

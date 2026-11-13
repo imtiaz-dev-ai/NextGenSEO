@@ -518,8 +518,10 @@ const App: React.FC = () => {
   const location = useLocation();
 
   const pathToRoute = (path: string): AppRoute => {
-    const p = path.replace('/', '') || 'home';
-    if (Object.values(AppRoute).includes(p as AppRoute)) return p as AppRoute;
+    const cleaned = path.replace(/^\/+|\/+$/g, '') || AppRoute.HOME;
+    if (cleaned === AppRoute.HOME) return AppRoute.HOME;
+    if (Object.values(AppRoute).includes(cleaned as AppRoute)) return cleaned as AppRoute;
+    if (cleaned.startsWith('blog')) return AppRoute.BLOG;
     return AppRoute.HOME;
   };
 
