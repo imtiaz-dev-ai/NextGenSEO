@@ -11,7 +11,7 @@
  * downloaded again.
  */
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = `ngseo-shell-${VERSION}`;
 const ASSET_CACHE = `ngseo-assets-${VERSION}`;
 const MEDIA_CACHE = `ngseo-media-${VERSION}`;
