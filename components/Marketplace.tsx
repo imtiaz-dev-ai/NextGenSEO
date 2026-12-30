@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getMarketplaceListingsFromSupabase } from '../utils/data';
+import bulkMarketplaceListings from '../marketplaceListings.generated.json';
 
 export interface MarketplaceListing {
   id: string;
@@ -20,16 +21,28 @@ const Marketplace: React.FC = () => {
   const [extraListings, setExtraListings] = useState<MarketplaceListing[]>([]);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreLoaded, setMoreLoaded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(30);
+  const [sortBy, setSortBy] = useState('default');
+
+  useEffect(() => {
+    let cancelled = false;
+    getMarketplaceListingsFromSupabase()
+      .then(data => {
+        if (!cancelled && data?.length) setExtraListings(data as MarketplaceListing[]);
+      })
+      .catch(error => console.error('Could not load marketplace listings from Supabase:', error));
+    setMoreLoaded(true);
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [search, activeFilter, sortBy]);
 
   const handleLoadMore = async () => {
-    if (moreLoaded) return;
+    if (visibleCount >= filtered.length) return;
     setLoadingMore(true);
-    try {
-      const data = await getMarketplaceListingsFromSupabase();
-      if (data && data.length > 0) setExtraListings(data as MarketplaceListing[]);
-    } catch (error) {
-      console.error('Could not load marketplace listings from Supabase:', error);
-    }
+    setVisibleCount(current => current + 30);
     setLoadingMore(false);
     setMoreLoaded(true);
   };
@@ -49,7 +62,13 @@ const Marketplace: React.FC = () => {
     { id: 'd12', domain: 'fitlifedaily.com', niche: 'Health', dr: 52, traffic: '11k/mo', price: 140, turnaround: '3 days', guestPost: false, linkInsertion: true },
   ];
 
-  const listings = [...hardcoded, ...extraListings];
+  const listings = [
+    ...bulkMarketplaceListings,
+    ...hardcoded,
+    ...extraListings,
+  ].filter((item, index, all) =>
+    all.findIndex(candidate => candidate.domain.toLowerCase() === item.domain.toLowerCase()) === index
+  ) as MarketplaceListing[];
 
   const filtered = listings.filter(item => {
     const term = search.trim().toLowerCase();
@@ -62,8 +81,20 @@ const Marketplace: React.FC = () => {
     return matchSearch;
   });
 
+  const sortedFiltered = [...filtered].sort((a, b) => {
+    if (sortBy === 'dr-high') return b.dr - a.dr;
+    if (sortBy === 'dr-low') return a.dr - b.dr;
+    if (sortBy === 'price-low') return a.price - b.price;
+    if (sortBy === 'price-high') return b.price - a.price;
+    if (sortBy === 'domain') return a.domain.localeCompare(b.domain);
+    return 0;
+  });
+  const visibleListings = sortedFiltered.slice(0, visibleCount);
+
   const avgDR = listings.length ? Math.round(listings.reduce((s, l) => s + l.dr, 0) / listings.length) : 0;
   const dr70Plus = listings.filter(l => l.dr >= 70).length;
+  const minDR = listings.length ? Math.min(...listings.map(l => l.dr)) : 0;
+  const maxDR = listings.length ? Math.max(...listings.map(l => l.dr)) : 91;
 
   const handleBuyLink = (listing: MarketplaceListing) => {
     const subject = `Buy Link Request — ${listing.domain}`;
@@ -134,7 +165,7 @@ const Marketplace: React.FC = () => {
 
         {/* Stats row */}
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-          {[['640+', 'domains listed'], [`DR ${avgDR || 41}`, 'average authority'], ['2–5 days', 'typical turnaround'], ['100%', 'manual outreach']].map(([val, label]) => (
+          {[[`${listings.length}+`, 'domains listed'], [`DR ${avgDR || 41}`, 'average authority'], ['2–5 days', 'typical turnaround'], ['100%', 'manual outreach']].map(([val, label]) => (
             <div key={label} className="text-center">
               <span className="text-white font-black text-2xl block">{val}</span>
               <span className="text-slate-400 text-xs font-medium">{label}</span>
@@ -193,6 +224,19 @@ const Marketplace: React.FC = () => {
               onChange={e => setSearch(e.target.value)}
             />
           </div>
+          <select
+            value={sortBy}
+            onChange={e => setSortBy(e.target.value)}
+            className="bg-slate-900/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:border-purple-500 focus:outline-none text-sm font-bold"
+            aria-label="Sort marketplace listings"
+          >
+            <option value="default">Default order</option>
+            <option value="dr-high">DR: High to Low</option>
+            <option value="dr-low">DR: Low to High</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="domain">Domain: A to Z</option>
+          </select>
         </div>
 
         {/* Stats bar */}
@@ -214,7 +258,7 @@ const Marketplace: React.FC = () => {
               No domains matched. Try a different keyword.
             </div>
           ) : (
-            filtered.map((item, i) => (
+            visibleListings.map((item, i) => (
               <div key={item.id} className={`grid grid-cols-1 md:grid-cols-[2fr_0.8fr_0.6fr_1fr_1.4fr_0.8fr_0.8fr_auto] gap-3 md:gap-4 items-center px-6 py-5 border-b border-white/5 hover:bg-white/[0.03] transition-all ${i % 2 !== 0 ? 'bg-white/[0.01]' : ''}`}>
                 {/* Domain */}
                 <div>
@@ -265,11 +309,13 @@ const Marketplace: React.FC = () => {
           )}
         </div>
 
-        {filtered.length > 0 && (
-          <p className="text-center text-slate-500 text-sm mt-4">Showing {filtered.length} of {listings.length} listings</p>
+        {sortedFiltered.length > 0 && (
+          <p className="text-center text-slate-500 text-sm mt-4">
+            Showing {Math.min(visibleCount, sortedFiltered.length)} of {sortedFiltered.length} listings
+          </p>
         )}
 
-        {!moreLoaded && (
+        {visibleCount < sortedFiltered.length && (
           <div className="text-center mt-8">
             <button
               onClick={handleLoadMore}
@@ -284,7 +330,7 @@ const Marketplace: React.FC = () => {
 
       {/* Stats Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden mb-14">
-        {[['640+', 'domain inventory'], ['DR 15–91', 'authority range'], ['24/7', 'expert support'], ['100%', 'do-follow, lifetime']].map(([val, label]) => (
+        {[[`${listings.length}+`, 'domain inventory'], [`DR ${minDR}–${maxDR}`, 'authority range'], ['24/7', 'expert support'], ['100%', 'do-follow, lifetime']].map(([val, label]) => (
           <div key={label} className="glass px-6 py-6">
             <span className="text-white font-black text-2xl block">{val}</span>
             <span className="text-slate-400 text-xs font-medium">{label}</span>

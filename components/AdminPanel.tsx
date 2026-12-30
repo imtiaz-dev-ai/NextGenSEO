@@ -231,6 +231,9 @@ const AdminPanel: React.FC = () => {
   const [showListingForm, setShowListingForm] = useState(false);
   const [editingListing, setEditingListing] = useState<MarketplaceListing | null>(null);
   const [listingForm, setListingForm] = useState({ domain: '', dr: '', traffic: '', niche: '', price: '', turnaround: '', guestPost: true, linkInsertion: true });
+  const [bulkImportText, setBulkImportText] = useState('');
+  const [bulkImportStatus, setBulkImportStatus] = useState('');
+  const [bulkImporting, setBulkImporting] = useState(false);
   const [lastActivity, setLastActivity] = useState(Date.now());
   const inactivityTimeout = 5 * 60 * 1000;
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
@@ -358,6 +361,83 @@ const AdminPanel: React.FC = () => {
     } catch (error) {
       console.error('Error loading listings:', error);
     }
+  };
+
+  const parseBulkListings = (text: string): MarketplaceListing[] => {
+    const domainPattern = /(?:https?:\/\/)?(?:www\.)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.[a-z]{2,}(?:\.[a-z]{2,})?)/gi;
+    const parsed: MarketplaceListing[] = [];
+    const seen = new Set<string>();
+
+    for (const chunk of text.replace(/\r/g, '').split('$')) {
+      const normalizedChunk = chunk.replace(/^\s*url\s*dr\s*price\s*/i, '');
+      domainPattern.lastIndex = 0;
+      const match = domainPattern.exec(normalizedChunk);
+      if (!match) continue;
+
+      const remainder = normalizedChunk.slice(match.index + match[0].length);
+      const metrics = remainder.match(/(\d{2})(\d{2,3})\s*$/);
+      if (!metrics) continue;
+
+      const domain = match[1].trim().toLowerCase();
+      if (!domain || seen.has(domain)) continue;
+      seen.add(domain);
+
+      parsed.push({
+        id: '',
+        domain,
+        dr: Number(metrics[1]),
+        traffic: '',
+        niche: 'General',
+        price: Number(metrics[2]),
+        turnaround: '3-5 days',
+        guestPost: true,
+        linkInsertion: true,
+      });
+    }
+
+    return parsed;
+  };
+
+  const handleBulkImport = async () => {
+    const parsed = parseBulkListings(bulkImportText);
+    if (parsed.length === 0) {
+      setBulkImportStatus('No valid listings found. Use URL, DR and price format, separated by $.');
+      return;
+    }
+
+    setBulkImporting(true);
+    setBulkImportStatus(`Importing ${parsed.length} listings...`);
+    let imported = 0;
+    let failed = 0;
+    const existingDomains = new Set(listings.map(item => item.domain.toLowerCase()));
+
+    for (const listing of parsed) {
+      if (existingDomains.has(listing.domain)) {
+        continue;
+      }
+      try {
+        const data = {
+          domain: listing.domain,
+          dr: listing.dr,
+          traffic: listing.traffic,
+          niche: listing.niche,
+          price: listing.price,
+          turnaround: listing.turnaround,
+          guestPost: listing.guestPost,
+          linkInsertion: listing.linkInsertion,
+        };
+        const id = await saveMarketplaceListingToSupabase(data);
+        existingDomains.add(listing.domain);
+        setListings(previous => [...previous, { ...data, id }]);
+        imported += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+
+    setBulkImportStatus(`Imported ${imported} listings.${failed ? ` ${failed} failed.` : ''} Duplicate domains were skipped.`);
+    setBulkImportText('');
+    setBulkImporting(false);
   };
 
   const loadTeam = async () => {
@@ -892,13 +972,38 @@ const AdminPanel: React.FC = () => {
           <div className="glass p-8 rounded-2xl border border-white/5">
             <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
               <h2 className="text-3xl font-black">Marketplace Listings</h2>
-              <button
-                onClick={() => { setShowListingForm(true); setEditingListing(null); setListingForm({ domain: '', dr: '', traffic: '', niche: '', price: '', turnaround: '', guestPost: true, linkInsertion: true }); }}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all flex items-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
-                Add Site
-              </button>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => { setShowListingForm(true); setEditingListing(null); setListingForm({ domain: '', dr: '', traffic: '', niche: '', price: '', turnaround: '', guestPost: true, linkInsertion: true }); }}
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all flex items-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                  Add Site
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-slate-900/50 p-6 rounded-xl mb-8 border border-white/10">
+              <div className="flex items-center justify-between mb-3 gap-4">
+                <div>
+                  <h3 className="text-lg font-black">Bulk Import Websites</h3>
+                  <p className="text-xs text-slate-400 mt-1">Paste the copied URL + DR + price list. Records should be separated by $.</p>
+                </div>
+                <button
+                  onClick={handleBulkImport}
+                  disabled={bulkImporting || !bulkImportText.trim()}
+                  className="shrink-0 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 px-5 py-2.5 rounded-lg font-bold text-sm transition-all"
+                >
+                  {bulkImporting ? 'Importing...' : 'Import All'}
+                </button>
+              </div>
+              <textarea
+                value={bulkImportText}
+                onChange={e => setBulkImportText(e.target.value)}
+                placeholder="instawp.com79300$appypie.com80350$..."
+                className="w-full min-h-32 bg-slate-950/70 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:border-emerald-500 focus:outline-none font-mono text-xs"
+              />
+              {bulkImportStatus && <p className="text-sm text-emerald-400 mt-3 font-bold">{bulkImportStatus}</p>}
             </div>
 
             {showListingForm && (
