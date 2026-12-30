@@ -74,7 +74,7 @@ const Hero: React.FC<HeroProps> = ({ onStart }) => {
         <div className="pt-8 sm:pt-10 md:pt-12 border-t border-white/5 max-w-6xl mx-auto opacity-60 transition-all hover:opacity-100 duration-500">
           <Suspense fallback={null}>
             <AnimatedStats stats={[
-              { label: 'Growth', value: 450, suffix: '%+' },
+              { label: 'Growth', value: 300, suffix: '%+' },
               { label: 'Clients', value: 200, suffix: '+' },
               { label: 'Links', value: 50, suffix: 'K+' },
               { label: 'Authority', value: 99, suffix: '+' },

@@ -8,7 +8,7 @@ interface ComparisonData {
 }
 
 const comparisonData: ComparisonData[] = [
-  { metric: "Organic Traffic", before: "2,500", after: "13,750", improvement: "+450%" },
+  { metric: "Organic Traffic", before: "2,500", after: "10,000", improvement: "+300%" },
   { metric: "Keyword Rankings", before: "45", after: "325", improvement: "+622%" },
   { metric: "Domain Authority", before: "28", after: "67", improvement: "+139%" },
   { metric: "Backlinks", before: "180", after: "2,400", improvement: "+1,233%" },

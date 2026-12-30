@@ -489,7 +489,7 @@ const ContactPage = ({ setCurrentRoute }: { setCurrentRoute: (route: AppRoute) =
                 </svg>
               </div>
               <h3 className="text-xl font-black mb-2">Visit Us</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">123 SEO Street, Digital City<br/>New York, NY 10001</p>
+              <p className="text-slate-400 text-sm leading-relaxed">Chak 250 RB, Umeed Pur<br/>Faisalabad, Punjab 38000, Pakistan</p>
             </div>
 
             <div className="glass p-5 sm:p-8 rounded-2xl sm:rounded-3xl border-pink-500/20 hover-lift">
@@ -954,6 +954,7 @@ const App: React.FC = () => {
               <div className="flex items-center gap-4">
                 <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 transition-all">Privacy Policy</a>
                 <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 transition-all">Terms of Service</a>
+                <a href="/refund.html" target="_blank" rel="noopener noreferrer" className="hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 transition-all">Refund Policy</a>
               </div>
             </div>
           </div>

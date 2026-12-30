@@ -40,15 +40,15 @@ const schemas = [
     "url": "https://nextgenseo.agency/",
     "telephone": "+92-348-0440402",
     "email": "nextgenseotool@gmail.com",
-    "address": { "@type": "PostalAddress", "streetAddress": "123 SEO Street", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10001", "addressCountry": "US" },
-    "geo": { "@type": "GeoCoordinates", "latitude": "40.7128", "longitude": "-74.0060" },
+    "address": { "@type": "PostalAddress", "streetAddress": "Chak 250 RB, Umeed Pur", "addressLocality": "Faisalabad", "addressRegion": "Punjab", "postalCode": "38000", "addressCountry": "PK" },
+    "geo": { "@type": "GeoCoordinates", "latitude": "31.4504", "longitude": "73.1350" },
     "priceRange": "$499-$2500",
     "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
-    "serviceArea": { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": "40.7128", "longitude": "-74.0060" }, "geoRadius": "50000" },
+    "serviceArea": { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": "31.4504", "longitude": "73.1350" }, "geoRadius": "50000" },
     "areaServed": ["US", "CA", "GB", "AU"],
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "200", "bestRating": "5", "worstRating": "1" },
     "review": [
-      { "@type": "Review", "author": {"@type": "Person", "name": "Sarah Chen"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "Best SEO agency I've worked with! Our website traffic increased 450% in 6 months. Highly recommend their affordable SEO services." },
+      { "@type": "Review", "author": {"@type": "Person", "name": "Sarah Chen"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "Best SEO agency I've worked with! Our website traffic increased 300% in 6 months. Highly recommend their affordable SEO services." },
       { "@type": "Review", "author": {"@type": "Person", "name": "David Kim"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}, "reviewBody": "Excellent link building services. Our domain authority jumped from 35 to 72. Best investment for our business." }
     ]
   },

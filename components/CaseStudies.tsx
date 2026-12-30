@@ -32,7 +32,7 @@ const CaseStudies: React.FC = () => {
       client: "TechFlow SaaS",
       industry: "B2B Software",
       challenge: "Low organic visibility and poor keyword rankings in competitive SEO market",
-      results: { traffic: "+450%", keywords: "+280", revenue: "+320%" },
+      results: { traffic: "+300%", keywords: "+280", revenue: "+320%" },
       duration: "6 months",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
       color: "purple"
