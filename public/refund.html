@@ -3,57 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Refund Policy - NextGen SEO Agency</title>
-  <meta name="description" content="Refund Policy for NextGen SEO link building and SEO services." />
+  <title>Refund Policy — NextGen SEO Agency</title>
+  <meta name="description" content="Refund Policy for NextGen SEO Agency. Understand our refund, replacement, and cancellation terms for link building and SEO services." />
   <link rel="icon" href="/pics/favicon.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, system-ui, -apple-system, Arial, sans-serif; background: #020617; color: #e2e8f0; line-height: 1.7; }
-    .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
-    header { border-bottom: 1px solid rgba(255,255,255,.08); padding: 20px 24px; display: flex; align-items: center; background: rgba(255,255,255,.02); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 10; }
-    header a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 900; font-size: 1.1rem; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+      background: #020617;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 0;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
     header img { width: 40px; height: 40px; object-fit: contain; }
     header span.accent { background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin: 48px 0 8px; background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .meta { color: #64748b; font-size: .875rem; margin-bottom: 40px; }
-    h2 { font-size: 1.25rem; font-weight: 800; color: #f1f5f9; margin: 40px 0 12px; padding-left: 12px; border-left: 3px solid #a855f7; }
-    p, li { color: #94a3b8; }
-    p { margin-bottom: 14px; }
-    ul { padding-left: 24px; margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      margin: 48px 0 8px;
+      background: linear-gradient(to right, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .meta { color: #64748b; font-size: 0.875rem; margin-bottom: 40px; }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin: 40px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid #a855f7;
+    }
+    p { color: #94a3b8; margin-bottom: 14px; }
+    ul { color: #94a3b8; padding-left: 24px; margin-bottom: 14px; }
+    ul li { margin-bottom: 6px; }
     a { color: #a78bfa; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px; margin: 40px 0; }
-    .card h3 { color: #f1f5f9; margin-bottom: 12px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
-    .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: linear-gradient(to right, #a855f7, #ec4899); color: #fff; border-radius: 12px; font-weight: 800; font-size: .875rem; }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 40px 0;
+    }
+    .card h3 { font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      background: linear-gradient(to right, rgba(168,85,247,0.1), rgba(236,72,153,0.1));
+      border: 1px solid rgba(168,85,247,0.3);
+      color: #c084fc;
+    }
+    .highlight-box {
+      background: rgba(168,85,247,0.05);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 48px;
+      padding: 12px 24px;
+      background: linear-gradient(to right, #a855f7, #ec4899);
+      color: #fff;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .back-btn:hover { opacity: 0.85; text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <a href="/">
-      <img src="/pics/logo.png" alt="NextGen SEO Logo" />
+      <img src="/pics/logo .webp" alt="NextGen SEO Logo" />
       NextGen<span class="accent">SEO</span>
     </a>
   </header>
 
   <div class="container">
+    <div class="badge">
+      <span style="width:8px;height:8px;border-radius:50%;background:#a855f7;display:inline-block;"></span>
+      Official Policy
+    </div>
     <h1>Refund Policy</h1>
     <p class="meta">Last Updated: December 28, 2026 &nbsp;|&nbsp; NextGen SEO Agency</p>
 
-    <p>At NextGen SEO (<a href="https://nextgenseo.pro">https://nextgenseo.pro</a>), we provide dedicated link building, digital PR, and full-service SEO solutions. Because SEO and outreach involve upfront time, editorial coordination, and placement work, this Refund Policy explains clearly how refunds, replacements, and service expectations work.</p>
+    <p>At <strong style="color:#f1f5f9">NextGen SEO</strong> (<a href="https://nextgenseo.pro">nextgenseo.pro</a>), we provide dedicated link building, digital PR, and full-service SEO solutions. Because SEO and outreach involve upfront time, editorial coordination, and placement work, this Refund Policy explains clearly how refunds, replacements, and service expectations work.</p>
 
-    <h2>1. Link Building vs. Full SEO (On-Page + Off-Page) Expectations</h2>
-    <p><strong>Standalone Link Building:</strong> Link building services focus on acquiring relevant, permanent backlinks. While quality backlinks support authority over time, standalone link building does not guarantee specific keyword rankings, organic traffic, or revenue, because rankings also depend on on-page optimization, technical health, content quality, search intent, and competition.</p>
-    <p><strong>Full On-Page + Off-Page SEO:</strong> When you engage NextGen SEO for both on-page and off-page SEO, we work across your site's technical/on-page optimization and off-page authority building to drive measurable organic growth opportunities. Even with full on-page and off-page work, exact ranking positions or traffic numbers cannot be guaranteed due to search engine algorithm updates and market competition.</p>
-    <p>Refunds will not be issued based solely on ranking fluctuations or traffic results.</p>
+    <h2>1. Link Building vs. Full SEO Expectations</h2>
+    <p><strong style="color:#f1f5f9">Standalone Link Building:</strong> Link building services focus on acquiring relevant, permanent backlinks. While quality backlinks support authority over time, standalone link building does not guarantee specific keyword rankings, organic traffic, or revenue — because rankings also depend on on-page optimization, technical health, content quality, search intent, and competition.</p>
+    <p><strong style="color:#f1f5f9">Full On-Page + Off-Page SEO:</strong> When you engage NextGen SEO for both on-page and off-page SEO, we work across your site's technical/on-page optimization and off-page authority building to drive measurable organic growth opportunities. Even with full on-page and off-page work, exact ranking positions or traffic numbers cannot be guaranteed due to search engine algorithm updates and market competition.</p>
+    <div class="highlight-box">
+      <p style="margin:0;color:#c084fc;font-weight:700;">⚠ Refunds will not be issued based solely on ranking fluctuations or traffic results.</p>
+    </div>
 
     <h2>2. Eligible Refund Cases</h2>
     <p>You may be eligible for a full refund if:</p>
     <ul>
-      <li><strong>Work has not started:</strong> You request cancellation within 7 days of payment, and no strategy, outreach, content, or placement work has started.</li>
-      <li><strong>Duplicate payment:</strong> You were charged more than once in error for the same order or invoice.</li>
-      <li><strong>Non-delivery:</strong> We fail to deliver the agreed service within the stated timeframe and no mutually agreed alternative is accepted.</li>
+      <li><strong style="color:#f1f5f9">Work has not started:</strong> You request cancellation within 7 days of payment, and no strategy, outreach, content, or placement work has started.</li>
+      <li><strong style="color:#f1f5f9">Duplicate payment:</strong> You were charged more than once in error for the same order or invoice.</li>
+      <li><strong style="color:#f1f5f9">Non-delivery:</strong> We fail to deliver the agreed service within the stated timeframe and no mutually agreed alternative is accepted.</li>
     </ul>
 
     <h2>3. Non-Refundable Situations</h2>
@@ -66,29 +155,33 @@
       <li>Rankings or traffic outcomes do not match personal expectations.</li>
     </ul>
 
-    <h2>4. Permanent Links &amp; Replacement Policy</h2>
-    <p><strong>Permanent Placement:</strong> Backlinks delivered through NextGen SEO are placed as permanent editorial/guest placements and will not be removed by NextGen SEO.</p>
-    <p><strong>Third-Party Publisher Protection:</strong> Because third-party websites operate independently, if a live backlink is removed by the publisher or the hosting page goes offline within 6 months of placement (excluding cases where the client's site goes offline, changes URLs without notice, or violates guidelines), we will provide a free replacement link of comparable or higher value rather than a cash refund.</p>
+    <h2>4. Permanent Links & Replacement Policy</h2>
+    <p><strong style="color:#f1f5f9">Permanent Placement:</strong> Backlinks delivered through NextGen SEO are placed as permanent editorial/guest placements and will not be removed by NextGen SEO.</p>
+    <p><strong style="color:#f1f5f9">Third-Party Publisher Protection:</strong> Because third-party websites operate independently, if a live backlink is removed by the publisher or the hosting page goes offline within 6 months of placement (excluding cases where the client's site goes offline, changes URLs without notice, or violates guidelines), we will provide a <strong style="color:#f1f5f9">free replacement link</strong> of comparable or higher value rather than a cash refund.</p>
 
     <h2>5. Partial Refunds</h2>
     <p>If an ongoing campaign is canceled mid-way and only part of the agreed scope has been completed, a partial refund may be considered at our discretion for unstarted portions, after deducting any outreach, editorial, optimization, or placement costs already incurred.</p>
 
     <h2>6. Refund Processing Time</h2>
-    <p>Refund requests are reviewed within 3 business days.</p>
-    <p>Approved refunds are processed within 5-10 business days to the original payment method (final posting times depend on your bank or payment processor).</p>
+    <ul>
+      <li>Refund requests are reviewed within <strong style="color:#f1f5f9">3 business days</strong>.</li>
+      <li>Approved refunds are processed within <strong style="color:#f1f5f9">5–10 business days</strong> to the original payment method (final posting times depend on your bank or payment processor).</li>
+    </ul>
 
-    <h2>7. Chargebacks &amp; Disputes</h2>
-    <p>Please reach out to us first at <a href="mailto:tayyab@nextgenseo.pro">tayyab@nextgenseo.pro</a> if you have any billing or delivery concern so we can resolve it directly. Initiating an unauthorized chargeback without contacting us first may result in immediate suspension of services and removal of associated placements where applicable.</p>
+    <h2>7. Chargebacks & Disputes</h2>
+    <p>Please reach out to us first at <a href="mailto:touheed@nextgenseo.pro">touheed@nextgenseo.pro</a> if you have any billing or delivery concern so we can resolve it directly. Initiating an unauthorized chargeback without contacting us first may result in immediate suspension of services and removal of associated placements where applicable.</p>
+
+    <h2>8. Contact Us</h2>
+    <p>For any refund, cancellation, or replacement inquiries, include your order or invoice reference and contact:</p>
 
     <div class="card">
-      <h3>8. Contact Us</h3>
-      <p>For any refund, cancellation, or replacement inquiry, include your order or invoice reference and contact:</p>
-      <p><strong>Email:</strong> <a href="mailto:tayyab@nextgenseo.pro">tayyab@nextgenseo.pro</a></p>
-      <p><strong>Website:</strong> <a href="https://nextgenseo.pro">https://nextgenseo.pro</a></p>
-      <p><strong>Address:</strong> Chak 250 RB, Umeed Pur, Faisalabad, Punjab 38000, Pakistan</p>
+      <h3>📬 Get in Touch</h3>
+      <p><strong style="color:#f1f5f9">Email:</strong> <a href="mailto:tayyab@nextgenseo.pro">tayyab@nextgenseo.pro</a></p>
+      <p><strong style="color:#f1f5f9">Phone / WhatsApp:</strong> <a href="tel:+923480440402">+92 348 0440402</a></p>
+      <p><strong style="color:#f1f5f9">Website:</strong> <a href="https://www.nextgenseo.pro">nextgenseo.pro</a></p>
     </div>
 
-    <div class="actions">
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
       <a href="/privacy.html" class="back-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">Privacy Policy</a>
       <a href="/terms.html" class="back-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">Terms of Service</a>
       <a href="/" class="back-btn">← Return to NextGen SEO</a>

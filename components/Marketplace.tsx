@@ -109,8 +109,6 @@ const Marketplace: React.FC = () => {
     { key: 'com', label: '.com' },
     { key: 'io', label: '.io / .ai / .co' },
     { key: 'dr70', label: 'DR 70+' },
-    { key: 'guestpost', label: 'Guest Post' },
-    { key: 'linkinsertion', label: 'Link Insertion' },
   ];
 
   const faqs = [
@@ -219,7 +217,7 @@ const Marketplace: React.FC = () => {
             </svg>
             <input
               className="bg-slate-900/50 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-white placeholder-slate-400 focus:border-purple-500 focus:outline-none transition-all text-sm w-52"
-              placeholder="Search domain or niche…"
+              placeholder="Search domain…"
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
@@ -243,14 +241,12 @@ const Marketplace: React.FC = () => {
         <div className="flex flex-wrap gap-6 mb-6 text-sm font-bold">
           <span><span className="text-white text-lg font-black">{listings.length}</span> <span className="text-slate-400">domains listed</span></span>
           <span><span className="text-white text-lg font-black">{avgDR}</span> <span className="text-slate-400">average DR</span></span>
-          <span><span className="text-white text-lg font-black">{dr70Plus}</span> <span className="text-slate-400">at DR 70+</span></span>
         </div>
 
         {/* Table */}
         <div className="glass rounded-2xl overflow-hidden">
-          <div className="hidden md:grid grid-cols-[2fr_0.8fr_0.6fr_1fr_1.4fr_0.8fr_0.8fr_auto] gap-4 px-6 py-4 border-b border-white/5 text-xs font-black uppercase tracking-widest text-slate-400">
-            <span>Domain</span><span>Niche</span><span>DR</span><span>Traffic</span>
-            <span>Guest Post / Link Insertion</span><span>Turnaround</span><span>Price</span><span />
+          <div className="hidden md:grid grid-cols-[2fr_0.6fr_0.8fr_0.8fr_auto] gap-4 px-6 py-4 border-b border-white/5 text-xs font-black uppercase tracking-widest text-slate-400">
+            <span>Domain</span><span className="text-left">DR</span><span className="text-left">Turnaround</span><span className="text-left">Price</span><span />
           </div>
 
           {filtered.length === 0 ? (
@@ -259,46 +255,26 @@ const Marketplace: React.FC = () => {
             </div>
           ) : (
             visibleListings.map((item, i) => (
-              <div key={item.id} className={`grid grid-cols-1 md:grid-cols-[2fr_0.8fr_0.6fr_1fr_1.4fr_0.8fr_0.8fr_auto] gap-3 md:gap-4 items-center px-6 py-5 border-b border-white/5 hover:bg-white/[0.03] transition-all ${i % 2 !== 0 ? 'bg-white/[0.01]' : ''}`}>
+              <div key={item.id} className={`grid grid-cols-1 md:grid-cols-[2fr_0.6fr_0.8fr_0.8fr_auto] gap-3 md:gap-4 items-center px-6 py-5 border-b border-white/5 hover:bg-white/[0.03] transition-all ${i % 2 !== 0 ? 'bg-white/[0.01]' : ''}`}>
                 {/* Domain */}
                 <div>
                   <span className="font-bold text-white">{item.domain}</span>
-                  <span className="text-slate-400 text-xs block mt-0.5">{item.niche}</span>
                   <span className="text-emerald-400 text-xs flex items-center gap-1 mt-1">
                     <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
                     Verified
                   </span>
                 </div>
-                {/* Niche */}
-                <span className="hidden md:inline-block px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold w-fit">{item.niche}</span>
                 {/* DR */}
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden max-w-[60px]">
+                <div className="flex items-center gap-2 justify-start">
+                  <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden w-[50px]">
                     <div className={`h-full rounded-full bg-gradient-to-r ${drColor(item.dr)}`} style={{ width: `${item.dr}%` }} />
                   </div>
                   <span className="font-black text-white text-sm">{item.dr}</span>
                 </div>
-                {/* Traffic */}
-                <span className="text-slate-300 font-bold text-sm">{item.traffic}</span>
-                {/* Services */}
-                <div className="flex gap-2 flex-wrap">
-                  {item.guestPost !== undefined || item.linkInsertion !== undefined ? (
-                    <>
-                      <span className={`text-xs px-2 py-0.5 rounded font-bold border ${item.guestPost ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-slate-500 border-white/5 opacity-50'}`}>
-                        Guest Post {item.guestPost ? '✓' : '✕'}
-                      </span>
-                      <span className={`text-xs px-2 py-0.5 rounded font-bold border ${item.linkInsertion ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-slate-500 border-white/5 opacity-50'}`}>
-                        Link Insertion {item.linkInsertion ? '✓' : '✕'}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-slate-500 text-xs">Contact for details</span>
-                  )}
-                </div>
                 {/* Turnaround */}
-                <span className="text-slate-300 text-sm">{item.turnaround || '3–5 days'}</span>
+                <span className="text-slate-300 text-sm text-left">{item.turnaround || '3–5 days'}</span>
                 {/* Price */}
-                <span className="text-purple-400 font-black text-lg">${item.price}</span>
+                <span className="text-purple-400 font-black text-lg text-left">${item.price}</span>
                 {/* Buy */}
                 <button onClick={() => handleBuyLink(item)}
                   className="bg-white/5 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 border border-white/10 hover:border-transparent px-4 py-2 rounded-xl font-bold text-sm transition-all whitespace-nowrap">
